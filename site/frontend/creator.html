@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaBond – Профиль креатора</title>
+  <!-- CSS модули -->
+  <link rel="stylesheet" href="styles/variables.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/creator.css">
+  <!-- Шрифты -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Poppins:wght@500;600&display=swap" rel="stylesheet" />
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- PWA manifest -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#4a6fa5" />
+</head>
+<body>
+  <header class="main-header">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+      <a class="logo" href="index.html">NovaBond</a>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link" data-i18n="overview">Обзор</a>
+        <a href="creator.html" class="nav-link" data-i18n="subscriptions">Подписки</a>
+        <a href="messages.html" class="nav-link" data-i18n="messages">Сообщения</a>
+        <a href="register.html" class="nav-link" id="register-link">Регистрация</a>
+        <a href="login.html" class="nav-link" id="login-link">Войти</a>
+        <button id="theme-toggle" aria-label="Переключить тему">🌙</button>
+        <button id="lang-toggle" aria-label="Switch language" style="margin-left:8px;">EN</button>
+        <a href="#" class="avatar" id="profile-link" style="display:none;"><img src="https://picsum.photos/seed/user/32" alt="Профиль"></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="creator-page container">
+    <section class="creator-hero">
+      <div class="cover-image" style="background-image:url('https://picsum.photos/seed/cover/1200/300');"></div>
+      <div class="creator-info">
+        <img src="https://picsum.photos/seed/creator1/120" alt="Аватар" class="avatar-large" />
+        <div class="info-text">
+          <h1 class="creator-name" style="font-family:'Poppins', sans-serif; margin:0;">Anna Draws</h1>
+          <p class="tagline" style="margin:4px 0; font-size:14px;">Художница | Эксклюзивные мастер‑классы</p>
+          <p class="bio" style="font-size:14px; max-width:400px;">Привет! Я делюсь шаг‑за‑шагом процессом своих работ, провожу стримы и публикую уроки по цвету и композиции.</p>
+          <button class="subscribe-btn" id="subscribe-main-btn" style="margin-top:8px;">Подписаться – $9,99/мес. или $99/год</button>
+          <button class="pause-btn" id="pause-main-btn" style="margin-top:8px; margin-left:8px;">Пауза</button>
+        <!-- Кнопка крипто‑подписки и редактирования профиля -->
+        <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="crypto-subscribe-btn" class="secondary-btn" style="display:none;">Криптоподписка</button>
+          <button id="edit-profile-btn" class="secondary-btn" style="display:none;">Редактировать профиль</button>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="creator-stats">
+      <div class="stat-item">
+        <span class="stat-number" style="font-family:'Poppins', sans-serif; font-size:24px; color:var(--primary-color);">1,245</span><br>
+        <span class="stat-label" style="font-size:12px; color:var(--muted-text);">Подписчиков</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" style="font-family:'Poppins', sans-serif; font-size:24px; color:var(--primary-color);">150</span><br>
+        <span class="stat-label" style="font-size:12px; color:var(--muted-text);">Постов</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" style="font-family:'Poppins', sans-serif; font-size:24px; color:var(--primary-color);">4.8★</span><br>
+        <span class="stat-label" style="font-size:12px; color:var(--muted-text);">Рейтинг</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" style="font-family:'Poppins', sans-serif; font-size:24px; color:var(--primary-color);">120</span><br>
+        <span class="stat-label" style="font-size:12px; color:var(--muted-text);">Баллы лояльности</span>
+      </div>
+    </section>
+
+    <!-- Контейнер для графика статистики -->
+    <div id="stats-chart-container">
+      <canvas id="statsChart"></canvas>
+    </div>
+
+    <section class="creator-navigation">
+      <button class="nav-tab active">Посты</button>
+      <button class="nav-tab">Видео</button>
+      <button class="nav-tab">Платные пакеты</button>
+      <button class="nav-tab">О креаторе</button>
+    </section>
+
+    <section class="creator-content">
+      <!-- Раздел: Посты -->
+      <div class="creator-content-section active">
+        <article class="post-card">
+          <header class="post-header" style="display:flex; justify-content:space-between; align-items:center;">
+            <div class="author-info" style="display:flex; align-items:center;">
+              <img src="https://picsum.photos/seed/creator1/32" alt="avatar" class="avatar-small" />
+              <div class="author-details" style="margin-left:8px;">
+                <span class="creator-name" style="font-family:'Poppins', sans-serif; color:var(--primary-color);">Anna Draws</span>
+                <span class="post-date" style="display:block; font-size:12px; color:var(--muted-text);">24.11.2025</span>
+              </div>
+            </div>
+            <button class="tip-btn">Чаевые</button>
+          </header>
+          <div class="post-content" style="margin-top:16px;">
+            <h2 style="font-family:'Poppins', sans-serif; color:var(--primary-color);">Как выбрать палитру</h2>
+            <p>Подробный разбор выбора цветовой гаммы для акварельной иллюстрации.</p>
+            <img src="https://picsum.photos/seed/postcreator1/500/300" alt="Пост" class="media" />
+          </div>
+          <footer class="post-actions" style="margin-top:16px; display:flex; justify-content:space-between;">
+            <div>
+              <button class="like-btn primary-btn">❤️ 45</button>
+              <button class="comment-btn primary-btn" style="margin-left:8px;">💬 5</button>
+            </div>
+            <button class="ppv-btn">Платный пакет $7</button>
+          </footer>
+        </article>
+
+        <article class="post-card">
+          <header class="post-header" style="display:flex; justify-content:space-between; align-items:center;">
+            <div class="author-info" style="display:flex; align-items:center;">
+              <img src="https://picsum.photos/seed/creator1/32" alt="avatar" class="avatar-small" />
+              <div class="author-details" style="margin-left:8px;">
+                <span class="creator-name" style="font-family:'Poppins', sans-serif; color:var(--primary-color);">Anna Draws</span>
+                <span class="post-date" style="display:block; font-size:12px; color:var(--muted-text);">20.11.2025</span>
+              </div>
+            </div>
+            <button class="tip-btn">Чаевые</button>
+          </header>
+          <div class="post-content" style="margin-top:16px;">
+            <h2 style="font-family:'Poppins', sans-serif; color:var(--primary-color);">Секреты композиции</h2>
+            <p>Рассказываю, как построить гармоничную композицию в картине.</p>
+            <video controls class="media" poster="https://picsum.photos/seed/postcreator2/500/300">
+              <source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <footer class="post-actions" style="margin-top:16px; display:flex; justify-content:space-between;">
+            <div>
+              <button class="like-btn primary-btn">❤️ 30</button>
+              <button class="comment-btn primary-btn" style="margin-left:8px;">💬 2</button>
+            </div>
+            <button class="ppv-btn">Платный пакет $5</button>
+          </footer>
+        </article>
+      </div>
+      <!-- Раздел: Видео -->
+      <div class="creator-content-section">
+        <article class="post-card">
+          <header class="post-header" style="display:flex; justify-content:space-between; align-items:center;">
+            <div class="author-info" style="display:flex; align-items:center;">
+              <img src="https://picsum.photos/seed/creator1/32" alt="avatar" class="avatar-small" />
+              <div class="author-details" style="margin-left:8px;">
+                <span class="creator-name" style="font-family:'Poppins', sans-serif; color:var(--primary-color);">Anna Draws</span>
+                <span class="post-date" style="display:block; font-size:12px; color:var(--muted-text);">15.11.2025</span>
+              </div>
+            </div>
+            <button class="tip-btn">Чаевые</button>
+          </header>
+          <div class="post-content" style="margin-top:16px;">
+            <h2 style="font-family:'Poppins', sans-serif; color:var(--primary-color);">Видео‑урок: Пейзаж</h2>
+            <p>В этом уроке вы узнаете, как нарисовать атмосферный пейзаж.</p>
+            <video controls class="media" poster="https://picsum.photos/seed/video2/500/300">
+              <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <footer class="post-actions" style="margin-top:16px; display:flex; justify-content:space-between;">
+            <div>
+              <button class="like-btn primary-btn">❤️ 20</button>
+              <button class="comment-btn primary-btn" style="margin-left:8px;">💬 1</button>
+            </div>
+            <button class="ppv-btn">Платный пакет $4</button>
+          </footer>
+        </article>
+      </div>
+      <!-- Раздел: Платные пакеты -->
+      <div class="creator-content-section">
+        <article class="post-card">
+          <header class="post-header" style="display:flex; justify-content:space-between; align-items:center;">
+            <div class="author-info" style="display:flex; align-items:center;">
+              <img src="https://picsum.photos/seed/creator1/32" alt="avatar" class="avatar-small" />
+              <div class="author-details" style="margin-left:8px;">
+                <span class="creator-name" style="font-family:'Poppins', sans-serif; color:var(--primary-color);">Anna Draws</span>
+                <span class="post-date" style="display:block; font-size:12px; color:var(--muted-text);">10.11.2025</span>
+              </div>
+            </div>
+            <button class="tip-btn">Чаевые</button>
+          </header>
+          <div class="post-content" style="margin-top:16px;">
+            <h2 style="font-family:'Poppins', sans-serif; color:var(--primary-color);">Полный курс по перспективе</h2>
+            <p>Доступ к курсу из 10 уроков + pdf‑материалы. Цена $50.</p>
+            <img src="https://picsum.photos/seed/course/500/300" alt="Курс" class="media" />
+          </div>
+          <footer class="post-actions" style="margin-top:16px; display:flex; justify-content:space-between;">
+            <div>
+              <button class="like-btn primary-btn">❤️ 100</button>
+              <button class="comment-btn primary-btn" style="margin-left:8px;">💬 30</button>
+            </div>
+            <button class="ppv-btn">Купить $50</button>
+          </footer>
+        </article>
+      </div>
+      <!-- Раздел: О креаторе -->
+      <div class="creator-content-section">
+        <div class="post-card" style="padding:24px;">
+          <h2 style="font-family:'Poppins', sans-serif; color:var(--primary-color);">Обо мне</h2>
+          <p>Я — профессиональная художница с 10‑летним опытом. На NovaBond делюсь опытом и вдохновением с подписчиками. В моих уроках вы найдёте полезные советы, подборки материалов и секреты мастерства.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Плавающая кнопка подписки для мобильных -->
+    <button class="subscribe-btn sticky-subscribe" id="subscribe-float">Подписаться – $9,99/мес.</button>
+  </main>
+
+  <footer class="site-footer" style="background-color:var(--card-bg); padding:24px 0; margin-top:24px; border-top:1px solid #eaeaea;">
+    <div class="container" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(120px,1fr)); gap:16px;">
+      <a href="#" class="nav-link" style="color:var(--accent-color);">О платформе</a>
+      <a href="#" class="nav-link" style="color:var(--accent-color);">Помощь</a>
+      <a href="#" class="nav-link" style="color:var(--accent-color);">Условия использования</a>
+    </div>
+  </footer>
+
+  <!-- Скрипты -->
+  <script src="scripts/main.js"></script>
+  <script src="scripts/creator.js"></script>
+</body>
+</html>

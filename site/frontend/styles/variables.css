@@ -1,0 +1,23 @@
+:root {
+  /* Светлая тема */
+  --background: #f8f9fa;
+  --card-bg: #ffffff;
+  --primary-color: #2a9d8f;
+  --accent-color: #4a6fa5;
+  --coral-color: #e76f51;
+  --text-color: #333333;
+  --muted-text: #888888;
+  --tag-bg: #e9f1fb;
+}
+
+/* Переменные для темного режима. Применяются через класс .dark-mode на body */
+body.dark-mode {
+  --background: #1f1f1f;
+  --card-bg: #2b2b2b;
+  --primary-color: #2a9d8f;
+  --accent-color: #4a6fa5;
+  --coral-color: #e76f51;
+  --text-color: #f5f5f5;
+  --muted-text: #aaaaaa;
+  --tag-bg: #334455;
+}

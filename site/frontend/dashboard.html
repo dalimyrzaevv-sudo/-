@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaBond – Личный кабинет</title>
+  <link rel="stylesheet" href="styles/variables.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/feed.css">
+  <meta name="theme-color" content="#4a6fa5" />
+</head>
+<body>
+  <header class="main-header">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+      <a class="logo" href="index.html">NovaBond</a>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link" data-i18n="overview">Обзор</a>
+        <a href="creator.html" class="nav-link" data-i18n="subscriptions">Подписки</a>
+        <a href="messages.html" class="nav-link" data-i18n="messages">Сообщения</a>
+        <a href="register.html" class="nav-link" id="register-link">Регистрация</a>
+        <a href="login.html" class="nav-link" id="login-link">Войти</a>
+        <button id="theme-toggle" aria-label="Переключить тему">🌙</button>
+        <button id="lang-toggle" aria-label="Switch language" style="margin-left:8px;">EN</button>
+        <a href="#" class="avatar" id="profile-link" style="display:none;"><img src="https://picsum.photos/seed/user/32" alt="Профиль"></a>
+      </nav>
+    </div>
+  </header>
+  <main class="dashboard-page container" style="margin-top:40px;">
+    <h1 style="font-family:'Poppins', sans-serif; margin-bottom:24px;">Личный кабинет</h1>
+    <!-- Subscriber view -->
+    <section id="subscriber-section" style="display:none;">
+      <h2>Мои подписки</h2>
+      <ul id="subs-list" style="list-style:none; padding:0;"></ul>
+    </section>
+    <!-- Creator view -->
+    <section id="creator-section" style="display:none;">
+      <h2>Мой профиль</h2>
+      <div id="creator-profile" style="margin-bottom:16px;"></div>
+      <h3>Мои посты</h3>
+      <ul id="creator-posts" style="list-style:none; padding:0;"></ul>
+      <!-- Chart container -->
+      <div style="margin-top:24px;">
+        <h3>Статистика подписок</h3>
+        <div style="height:300px;">
+          <canvas id="dashboardChart"></canvas>
+        </div>
+      </div>
+    </section>
+    <!-- Admin view -->
+    <section id="admin-section" style="display:none;">
+      <h2>Пользователи</h2>
+      <ul id="users-list" style="list-style:none; padding:0;"></ul>
+    </section>
+    <!-- Sign out button -->
+    <div id="logout-container" style="margin-top:32px;"></div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="scripts/dashboard.js"></script>
+</body>
+</html>

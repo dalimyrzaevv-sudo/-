@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaBond – Главная</title>
+  <!-- Подключаем CSS модули -->
+  <link rel="stylesheet" href="styles/variables.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/feed.css">
+  <!-- Шрифты -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Poppins:wght@500;600&display=swap" rel="stylesheet" />
+  <!-- PWA manifest -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#4a6fa5" />
+</head>
+<body>
+  <header class="main-header">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+      <a class="logo" href="index.html">NovaBond</a>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link" data-i18n="overview">Обзор</a>
+        <a href="creator.html" class="nav-link" data-i18n="subscriptions">Подписки</a>
+        <a href="messages.html" class="nav-link" data-i18n="messages">Сообщения</a>
+        <a href="register.html" class="nav-link" id="register-link">Регистрация</a>
+        <a href="login.html" class="nav-link" id="login-link">Войти</a>
+        <!-- Переключатель темы -->
+        <button id="theme-toggle" aria-label="Переключить тему">🌙</button>
+        <!-- Переключатель языка -->
+        <button id="lang-toggle" aria-label="Switch language" style="margin-left:8px;">EN</button>
+        <a href="#" class="avatar" id="profile-link" style="display:none;"><img src="https://picsum.photos/seed/user/32" alt="Профиль"></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="feed-page container">
+    <!-- Левая колонка -->
+    <aside class="sidebar-left">
+      <section class="search-block">
+        <div class="search-bar">
+          <input type="text" id="feed-search" placeholder="Поиск креаторов или тем" />
+        </div>
+      </section>
+      <section class="categories">
+        <h3 style="font-family:'Poppins', sans-serif; color:var(--accent-color); margin-bottom:8px;" data-i18n="categories">Категории</h3>
+        <ul class="category-list">
+          <li><span class="category-link active" data-category="all">Все</span></li>
+          <li><span class="category-link" data-category="art">Искусство</span></li>
+          <li><span class="category-link" data-category="music">Музыка</span></li>
+          <li><span class="category-link" data-category="fitness">Фитнес</span></li>
+          <li><span class="category-link" data-category="education">Обучение</span></li>
+        </ul>
+      </section>
+      <section class="recommendations">
+        <h3 style="font-family:'Poppins', sans-serif; color:var(--accent-color); margin-bottom:8px;" data-i18n="recommendedCreators">Рекомендуемые креаторы</h3>
+        <div class="creator-card">
+          <div class="info">
+            <img src="https://picsum.photos/seed/creator1/60" alt="Anna" />
+            <div>
+              <p class="creator-name" style="margin:0; font-family:'Poppins', sans-serif;">Anna Draws</p>
+              <button class="subscribe-btn" style="margin-top:4px;">Подписаться – $9,99/мес.</button>
+            </div>
+          </div>
+        </div>
+        <div class="creator-card">
+          <div class="info">
+            <img src="https://picsum.photos/seed/creator2/60" alt="Max" />
+            <div>
+              <p class="creator-name" style="margin:0; font-family:'Poppins', sans-serif;">Max Guitar</p>
+              <button class="subscribe-btn" style="margin-top:4px;">Подписаться – $12,99/мес.</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Лента -->
+    <section class="feed">
+      <!-- Скелетоны загрузки -->
+      <div id="feed-skeletons">
+        <div class="skeleton-card">
+          <div class="skeleton-title"></div>
+          <div class="skeleton-text"></div>
+          <div class="skeleton-text" style="width:50%;"></div>
+          <div class="skeleton-image"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-title"></div>
+          <div class="skeleton-text"></div>
+          <div class="skeleton-text" style="width:50%;"></div>
+          <div class="skeleton-image"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-title"></div>
+          <div class="skeleton-text"></div>
+          <div class="skeleton-text" style="width:50%;"></div>
+          <div class="skeleton-image"></div>
+        </div>
+      </div>
+      <!-- Список постов, будет заполнен динамически из API -->
+      <div id="feed-posts" style="display:none;"></div>
+      <div class="load-more" style="text-align:center; margin-top:24px;">
+        <button class="primary-btn" id="feed-load-more">Показать ещё</button>
+      </div>
+    </section>
+
+    <!-- Правая колонка -->
+    <aside class="sidebar-right">
+      <section class="trending-tags">
+        <h3 style="font-family:'Poppins', sans-serif; color:var(--accent-color); margin-bottom:8px;" data-i18n="popularTags">Популярные теги</h3>
+        <div class="tags">
+          <a href="#" class="tag">#скетч</a>
+          <a href="#" class="tag">#гитара</a>
+          <a href="#" class="tag">#йога</a>
+        </div>
+      </section>
+      <section class="news">
+        <h3 style="font-family:'Poppins', sans-serif; color:var(--accent-color); margin-bottom:8px;" data-i18n="platformNews">Новости платформы</h3>
+        <ul style="list-style:none; padding-left:0;">
+          <li style="margin-bottom:4px;"><a href="#" class="nav-link">Обновление: новые функции личного кабинета</a></li>
+          <li><a href="#" class="nav-link">Скоро: мобильное приложение</a></li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="site-footer" style="background-color:var(--card-bg); padding:24px 0; margin-top:24px; border-top:1px solid #eaeaea;">
+    <div class="container" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(120px,1fr)); gap:16px;">
+      <a href="#" class="nav-link" style="color:var(--accent-color);">О платформе</a>
+      <a href="#" class="nav-link" style="color:var(--accent-color);">Помощь</a>
+      <a href="#" class="nav-link" style="color:var(--accent-color);">Условия использования</a>
+    </div>
+  </footer>
+  <!-- Скрипты -->
+  <script src="scripts/main.js"></script>
+  <script src="scripts/feed.js"></script>
+</body>
+</html>

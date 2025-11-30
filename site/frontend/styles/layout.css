@@ -1,0 +1,75 @@
+/* Макет и общие структуры */
+
+header.main-header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(5px);
+  z-index: 100;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+body.dark-mode header.main-header {
+  background-color: rgba(31, 31, 31, 0.8);
+}
+header.main-header.scrolled {
+  background-color: var(--card-bg);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+header .logo {
+  font-family: 'Poppins', sans-serif;
+  font-size: 24px;
+  color: var(--primary-color);
+}
+nav.main-nav {
+  display: flex;
+  align-items: center;
+}
+nav.main-nav a.nav-link {
+  margin-right: 24px;
+  color: var(--accent-color);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  position: relative;
+}
+nav.main-nav a.nav-link.current {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+nav.main-nav .avatar img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+/* Глобальный макет страниц */
+.feed-page, .messages-page {
+  display: flex;
+  gap: 24px;
+}
+.creator-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.sidebar-left, .sidebar-right {
+  width: 20%;
+  position: sticky;
+  top: 100px;
+}
+.feed {
+  width: 60%;
+}
+
+@media (max-width: 900px) {
+  .feed-page, .creator-page, .messages-page {
+    flex-direction: column;
+  }
+  .sidebar-left, .sidebar-right, .feed {
+    width: 100%;
+  }
+}

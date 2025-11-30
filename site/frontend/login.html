@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaBond – Вход</title>
+  <link rel="stylesheet" href="styles/variables.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/feed.css">
+  <meta name="theme-color" content="#4a6fa5" />
+</head>
+<body>
+  <header class="main-header">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+      <a class="logo" href="index.html">NovaBond</a>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Обзор</a>
+        <a href="register.html" class="nav-link">Регистрация</a>
+        <button id="theme-toggle" aria-label="Переключить тему">🌙</button>
+        <button id="lang-toggle" aria-label="Switch language" style="margin-left:8px;">EN</button>
+      </nav>
+    </div>
+  </header>
+  <main class="auth-page container" style="max-width:400px; margin-top:40px;">
+    <h2 style="font-family:'Poppins', sans-serif; margin-bottom:24px;">Вход</h2>
+    <form id="login-form" style="display:flex; flex-direction:column; gap:12px;">
+      <label>Имя пользователя
+        <input type="text" name="username" required class="input" />
+      </label>
+      <label>Пароль
+        <input type="password" name="password" required class="input" />
+      </label>
+      <button type="submit" class="btn-primary">Войти</button>
+    </form>
+    <p id="login-message" style="margin-top:16px; color:var(--accent-color);"></p>
+  </main>
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // theme toggle reuse
+    const toggleBtn = document.getElementById('theme-toggle');
+    const applyTheme = (theme) => {
+      if (theme === 'dark') {
+        document.body.classList.add('dark-mode');
+        toggleBtn.textContent = '☀️';
+      } else {
+        document.body.classList.remove('dark-mode');
+        toggleBtn.textContent = '🌙';
+      }
+    };
+    const storedTheme = localStorage.getItem('theme');
+    if (storedTheme) applyTheme(storedTheme);
+    toggleBtn.addEventListener('click', () => {
+      const currentTheme = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      applyTheme(newTheme);
+      localStorage.setItem('theme', newTheme);
+    });
+    const langBtn = document.getElementById('lang-toggle');
+    langBtn.addEventListener('click', () => {
+      const currentLang = localStorage.getItem('lang') || 'ru';
+      const newLang = currentLang === 'ru' ? 'en' : 'ru';
+      localStorage.setItem('lang', newLang);
+      langBtn.textContent = newLang === 'ru' ? 'EN' : 'RU';
+    });
+    const form = document.getElementById('login-form');
+    const msgEl = document.getElementById('login-message');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const data = {};
+      formData.forEach((value, key) => {
+        data[key] = value;
+      });
+      fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      }).then(res => {
+        if (!res.ok) throw new Error('Неверные данные');
+        return res.json();
+      }).then(result => {
+        localStorage.setItem('user', JSON.stringify(result.user));
+        msgEl.textContent = 'Вход выполнен! Перенаправление...';
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 1000);
+      }).catch(err => {
+        msgEl.textContent = err.message;
+      });
+    });
+  });
+  </script>
+</body>
+</html>

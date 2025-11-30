@@ -1,0 +1,71 @@
+/* Стили, специфичные для главной ленты */
+
+.search-bar {
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+}
+.search-bar input {
+  flex-grow: 1;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.search-bar input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.category-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.category-list li {
+  margin-bottom: 8px;
+}
+.category-list .category-link {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: var(--tag-bg);
+  color: var(--accent-color);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.category-list .category-link:hover {
+  background-color: var(--accent-color);
+  color: #ffffff;
+}
+.category-list .category-link.active {
+  background-color: var(--primary-color);
+  color: #ffffff;
+}
+
+.recommended-creators {
+  margin-top: 24px;
+}
+.creator-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+.creator-card .info {
+  display: flex;
+  align-items: center;
+}
+.creator-card img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 12px;
+}
+.creator-card button {
+  margin-left: auto;
+}

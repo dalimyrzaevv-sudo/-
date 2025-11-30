@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaBond – Сообщения</title>
+  <!-- CSS модули -->
+  <link rel="stylesheet" href="styles/variables.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <!-- Шрифты -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Poppins:wght@500;600&display=swap" rel="stylesheet" />
+  <!-- PWA manifest -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#4a6fa5" />
+</head>
+<body>
+  <header class="main-header">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+      <a class="logo" href="index.html">NovaBond</a>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link" data-i18n="overview">Обзор</a>
+        <a href="creator.html" class="nav-link" data-i18n="subscriptions">Подписки</a>
+        <a href="messages.html" class="nav-link" data-i18n="messages">Сообщения</a>
+        <a href="register.html" class="nav-link" id="register-link">Регистрация</a>
+        <a href="login.html" class="nav-link" id="login-link">Войти</a>
+        <button id="theme-toggle" aria-label="Переключить тему">🌙</button>
+        <button id="lang-toggle" aria-label="Switch language" style="margin-left:8px;">EN</button>
+        <a href="#" class="avatar" id="profile-link" style="display:none;"><img src="https://picsum.photos/seed/user/32" alt="Профиль"></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="messages-page container" style="display:flex; gap:24px;">
+    <!-- Список чатов -->
+    <aside class="chat-list">
+      <div class="chat-search" style="padding:12px; border-bottom:1px solid #ddd;">
+        <input type="text" placeholder="Поиск" class="message-input" style="width:100%;" />
+      </div>
+      <ul class="chat-items" style="list-style:none; margin:0; padding:0;">
+        <li class="chat-item active">
+          <img src="https://picsum.photos/seed/creator1/40" alt="Anna" />
+          <div class="chat-info">
+            <p class="chat-name" style="margin:0; font-family:'Poppins', sans-serif; color:var(--primary-color);">Anna Draws</p>
+            <span class="last-message" style="font-size:12px; color:var(--muted-text);">Спасибо за поддержку!</span>
+          </div>
+        </li>
+        <li class="chat-item">
+          <img src="https://picsum.photos/seed/creator2/40" alt="Max" />
+          <div class="chat-info">
+            <p class="chat-name" style="margin:0; font-family:'Poppins', sans-serif; color:var(--primary-color);">Max Guitar</p>
+            <span class="last-message" style="font-size:12px; color:var(--muted-text);">Новый урок уже доступен.</span>
+          </div>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Окно чата -->
+    <section class="chat-window">
+      <header class="chat-header">
+        <div class="chat-user-info" style="display:flex; align-items:center;">
+          <img src="https://picsum.photos/seed/creator1/32" class="avatar-small" alt="avatar" />
+          <div class="names" style="margin-left:8px;">
+            <p class="chat-name" style="margin:0; font-family:'Poppins', sans-serif; color:var(--primary-color);">Anna Draws</p>
+            <span class="status" style="font-size:12px; color:var(--muted-text);">Online</span>
+          </div>
+        </div>
+        <button class="tip-btn">Чаевые</button>
+      </header>
+      <div class="messages-container" id="messages-container">
+        <div class="message inbound">
+          <p>Здравствуйте! С удовольствием отвечу на ваши вопросы о технике...</p>
+          <span class="message-time">15:30</span>
+        </div>
+        <div class="message outbound">
+          <p>Добрый день! Как вы делаете плавные переходы цвета?</p>
+          <span class="message-time">15:31</span>
+        </div>
+        <div class="message inbound ppv">
+          <img src="https://picsum.photos/seed/ppv1/400/250" alt="Превью" />
+          <div class="ppv-overlay">
+            <p style="margin-bottom:8px;">Премиум‑видео: «Секреты цветовой гаммы» – $10</p>
+            <button class="ppv-btn">Купить и посмотреть</button>
+          </div>
+        </div>
+      </div>
+      <!-- Индикатор печати -->
+      <div id="typing-indicator" class="typing-indicator" style="display:none; margin-left:16px;">Печатает...</div>
+      <footer class="chat-input-area">
+        <!-- Кнопка/label для вложений -->
+        <label for="attachment-input" class="attachment-label">📎</label>
+        <input type="file" accept="image/*" id="attachment-input" class="attachment-input" />
+        <input type="text" id="chat-input" class="message-input" placeholder="Введите сообщение..." style="margin:0 12px;" />
+        <button id="send-btn" class="send-btn">Отправить</button>
+      </footer>
+    </section>
+  </main>
+
+  <footer class="site-footer" style="background-color:var(--card-bg); padding:24px 0; margin-top:24px; border-top:1px solid #eaeaea;">
+    <div class="container" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(120px,1fr)); gap:16px;">
+      <a href="#" class="nav-link" style="color:var(--accent-color);">О платформе</a>
+      <a href="#" class="nav-link" style="color:var(--accent-color);">Помощь</a>
+      <a href="#" class="nav-link" style="color:var(--accent-color);">Условия использования</a>
+    </div>
+  </footer>
+
+  <!-- Скрипты -->
+  <script src="scripts/main.js"></script>
+  <script src="scripts/messages.js"></script>
+</body>
+</html>

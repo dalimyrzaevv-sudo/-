@@ -1,0 +1,306 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  /* Цветовые переменные для удобной настройки */
+  --background: #f8f9fa;
+  --card-bg: #ffffff;
+  --primary-color: #2a9d8f;
+  --accent-color: #4a6fa5;
+  --coral-color: #e76f51;
+  --text-color: #333333;
+  --muted-text: #888888;
+  --tag-bg: #e9f1fb;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--background);
+  margin: 0;
+  padding-top: 80px;
+  color: var(--text-color);
+}
+header.main-header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(5px);
+  z-index: 100;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+header.main-header.scrolled {
+  background-color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+nav.main-nav a {
+  margin-right: 24px;
+  color: var(--accent-color);
+  text-decoration: none;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+}
+
+/* Активная ссылка навигации */
+.main-nav a.current {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+nav.main-nav .avatar img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+.container {
+  width: 90%;
+  margin: 0 auto;
+}
+.feed-page, .messages-page {
+  /* Используем flex‑раскладку для страниц с несколькими столбцами:
+     для ленты и страницы сообщений колонны расположены горизонтально. */
+  display: flex;
+  gap: 24px;
+}
+
+/* Страница креатора должна располагать блоки вертикально.  
+   По умолчанию от родительского правила элементы бы выстраивались в строку.  
+   Здесь переопределяем display и направление flex, чтобы секции (cover, статистика, навигация и контент)  
+   занимали всю ширину и следовали друг за другом. */
+.creator-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.sidebar-left, .sidebar-right {
+  width: 20%;
+  position: sticky;
+  top: 100px;
+}
+.feed {
+  width: 60%;
+}
+.post-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+  margin-bottom: 24px;
+  padding: 24px;
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.post-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transform: translateY(-2px);
+}
+.post-card .avatar-small {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+.post-card .media {
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 16px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.post-card .media:hover {
+  transform: scale(1.05);
+}
+.primary-btn, .subscribe-btn, .tip-btn, .ppv-btn, .nav-tab, .send-btn {
+  background-color: var(--coral-color);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+}
+.primary-btn:hover, .subscribe-btn:hover, .tip-btn:hover, .ppv-btn:hover, .nav-tab:hover, .send-btn:hover {
+  transform: scale(1.05);
+}
+
+/* При нажатии на кнопку лайка – меняем цвет фона на основной зелёный  */
+.like-btn.liked {
+  background-color: var(--primary-color);
+}
+.nav-tab.active {
+  /* Для активной вкладки подсвечиваем фон основным цветом  
+     и убираем нижнюю границу, чтобы кнопка выглядела «нажатой». */
+  background-color: var(--primary-color);
+  color: #ffffff;
+  border-bottom: none;
+}
+.tag {
+  background-color: var(--tag-bg);
+  color: var(--accent-color);
+  padding: 6px 12px;
+  border-radius: 12px;
+  margin-right: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  display: inline-block;
+}
+.creator-hero {
+  position: relative;
+  margin-bottom: 24px;
+}
+.cover-image {
+  width: 100%;
+  height: 220px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  position: relative;
+}
+.creator-info {
+  position: absolute;
+  bottom: -60px;
+  left: 32px;
+  display: flex;
+  align-items: flex-end;
+}
+.avatar-large {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid #ffffff;
+  margin-right: 16px;
+}
+.creator-stats {
+  margin-top: 60px;
+  display: flex;
+  justify-content: space-around;
+}
+.creator-stats .stat-item {
+  text-align: center;
+}
+.creator-navigation {
+  margin-top: 24px;
+  display: flex;
+  gap: 16px;
+}
+.chat-list {
+  width: 25%;
+  border-right: 1px solid #ddd;
+  height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+.chat-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  cursor: pointer;
+}
+.chat-item.active {
+  background-color: #e9f1fb;
+}
+.chat-item img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 12px;
+}
+.chat-window {
+  width: 75%;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 120px);
+}
+.chat-header {
+  padding: 16px;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.messages-container {
+  flex-grow: 1;
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.message {
+  max-width: 70%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  position: relative;
+}
+.message.inbound {
+  align-self: flex-start;
+  background-color: #ffffff;
+  border: 1px solid #eee;
+}
+.message.outbound {
+  align-self: flex-end;
+  background-color: #e2f5f1;
+}
+.message .message-time {
+  font-size: 10px;
+  color: #888;
+  position: absolute;
+  bottom: -14px;
+  right: 8px;
+}
+.message.ppv {
+  position: relative;
+  align-self: flex-start;
+  padding: 0;
+}
+.message.ppv img {
+  width: 100%;
+  border-radius: 12px;
+}
+.ppv-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0,0,0,0.6);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border-radius: 12px;
+}
+.chat-input-area {
+  padding: 12px 16px;
+  border-top: 1px solid #ddd;
+  display: flex;
+  align-items: center;
+}
+.message-input {
+  flex-grow: 1;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.message-input:focus {
+  outline: none;
+  border-color: #2a9d8f;
+}
+@media (max-width: 900px) {
+  .feed-page, .creator-page, .messages-page {
+    flex-direction: column;
+  }
+  .sidebar-left, .sidebar-right, .feed {
+    width: 100%;
+  }
+  .chat-list, .chat-window {
+    width: 100%;
+    height: auto;
+  }
+}

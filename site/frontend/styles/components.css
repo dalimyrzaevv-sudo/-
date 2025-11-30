@@ -1,0 +1,226 @@
+/* Компоненты интерфейса */
+
+/* Карточки постов */
+.post-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+  margin-bottom: 24px;
+  padding: 24px;
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+.post-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transform: translateY(-2px);
+}
+.post-card .avatar-small {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+.post-card .media {
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 16px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.post-card .media:hover {
+  transform: scale(1.05);
+}
+
+/* Кнопки */
+.primary-btn, .subscribe-btn, .tip-btn, .ppv-btn, .nav-tab, .send-btn {
+  background-color: var(--coral-color);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.primary-btn:hover, .subscribe-btn:hover, .tip-btn:hover, .ppv-btn:hover, .nav-tab:hover, .send-btn:hover {
+  transform: scale(1.05);
+}
+.like-btn.liked {
+  background-color: var(--primary-color);
+}
+.nav-tab.active {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  border-bottom: none;
+}
+
+/* Теги */
+.tag {
+  background-color: var(--tag-bg);
+  color: var(--accent-color);
+  padding: 6px 12px;
+  border-radius: 12px;
+  margin-right: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  display: inline-block;
+}
+
+/* Скелетоны для загрузки */
+.skeleton-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.skeleton-title, .skeleton-text, .skeleton-image {
+  background: linear-gradient(90deg, rgba(200,200,200,0.1) 25%, rgba(200,200,200,0.3) 37%, rgba(200,200,200,0.1) 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.2s infinite;
+}
+.skeleton-title {
+  height: 20px;
+  width: 60%;
+  margin-bottom: 12px;
+}
+.skeleton-text {
+  height: 14px;
+  width: 80%;
+  margin-bottom: 8px;
+}
+.skeleton-image {
+  height: 200px;
+  width: 100%;
+  border-radius: 12px;
+}
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+/* Chat components */
+.chat-list {
+  width: 25%;
+  border-right: 1px solid #ddd;
+  height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+.chat-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  cursor: pointer;
+}
+.chat-item.active {
+  background-color: var(--tag-bg);
+}
+.chat-item img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 12px;
+}
+.chat-window {
+  width: 75%;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 120px);
+}
+.chat-header {
+  padding: 16px;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.messages-container {
+  flex-grow: 1;
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.message {
+  max-width: 70%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  position: relative;
+  word-break: break-word;
+}
+.message.inbound {
+  align-self: flex-start;
+  background-color: var(--card-bg);
+  border: 1px solid #eee;
+}
+.message.outbound {
+  align-self: flex-end;
+  background-color: #e2f5f1;
+}
+.message img {
+  max-width: 100%;
+  border-radius: 8px;
+}
+.message .message-time {
+  font-size: 10px;
+  color: var(--muted-text);
+  position: absolute;
+  bottom: -14px;
+  right: 8px;
+}
+.status {
+  margin-left: 6px;
+  font-size: 10px;
+  color: var(--muted-text);
+}
+.chat-input-area {
+  padding: 12px 16px;
+  border-top: 1px solid #ddd;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.message-input {
+  flex-grow: 1;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.message-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+.attachment-input {
+  display: none;
+}
+.attachment-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--tag-bg);
+  color: var(--accent-color);
+  cursor: pointer;
+  font-size: 18px;
+}
+.typing-indicator {
+  font-size: 12px;
+  color: var(--muted-text);
+  font-style: italic;
+  margin-top: 4px;
+}
+
+@media (max-width: 900px) {
+  .chat-list, .chat-window {
+    width: 100%;
+    height: auto;
+  }
+}
